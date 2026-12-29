@@ -7,6 +7,7 @@ var astar_grid: AStarGrid2D
 var start_cell: Vector2i
 var end_cell: Vector2i
 var tree_tile: bool = false
+var player_moving = false
 
 signal playerMove(path: Array[Vector2i])
 
@@ -49,8 +50,11 @@ func _update_grid_from_tilemap() -> void:
 
 func find_path():
 	path.clear()
+	if player_moving:
+		return
 	
 	var id_path = get_aPath()
+	id_path.pop_front()
 	for i in range(id_path.size()):
 		if i < id_path.size() - 1:
 			path.set_cell(id_path[i], 1, Vector2(0, 0))
@@ -91,3 +95,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		find_path()
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		emit_signal("playerMove", get_aPath(), tree_tile)
+		player_moving = true
+		
+
+
+func _on_player_move_done() -> void:
+	player_moving = false

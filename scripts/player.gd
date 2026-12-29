@@ -5,6 +5,7 @@ const tile_size: Vector2 = Vector2(16, 16)
 var sprite_node_pos_tween: Tween
 
 signal moved
+signal player_move_done
 
 func _physics_process(delta: float) -> void:
 	if !sprite_node_pos_tween or !sprite_node_pos_tween.is_running():
@@ -46,3 +47,4 @@ func _on_player_move(path: Array[Vector2i], last_tile_is_tree: bool) -> void:
 			await get_tree().create_timer(.2).timeout
 		else:
 			prevMove = i
+	emit_signal("player_move_done")

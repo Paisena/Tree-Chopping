@@ -173,3 +173,4 @@ tile_set = SubResource("TileSet_ryrav")
 position = Vector2(88, 50)
 
 [connection signal="playerMove" from="." to="Player" method="_on_player_move"]
+[connection signal="player_move_done" from="Player" to="." method="_on_player_move_done"]
