@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://kimujosw1f14" path="res://assets/brackeys_platformer_assets/sprites/world_tileset.png" id="1_e2o6t"]
 [ext_resource type="Script" uid="uid://c6o7yut6jkafg" path="res://scripts/game.gd" id="1_fc0e3"]
 [ext_resource type="Texture2D" uid="uid://gg53taxehvsl" path="res://assets/brackeys_platformer_assets/sprites/path.png" id="3_7jktm"]
+[ext_resource type="Texture2D" uid="uid://bji34rbn2k230" path="res://assets/brackeys_platformer_assets/sprites/Highlight.png" id="3_ryrav"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mdl7e"]
 texture = ExtResource("1_e2o6t")
@@ -136,12 +137,20 @@ custom_data_layer_0/name = "tile_type"
 custom_data_layer_0/type = 4
 sources/0 = SubResource("TileSetAtlasSource_mdl7e")
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_85yh5"]
+texture = ExtResource("3_ryrav")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j5wjh"]
 texture = ExtResource("3_7jktm")
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_ryrav"]
 sources/1 = SubResource("TileSetAtlasSource_j5wjh")
+sources/0 = SubResource("TileSetAtlasSource_85yh5")
 
 [node name="Game" type="Node2D" unique_id=1249061939]
 script = ExtResource("1_fc0e3")

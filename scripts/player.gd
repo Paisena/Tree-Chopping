@@ -32,14 +32,16 @@ func _move(dir: Vector2):
 func _ready() -> void:
 	print(global_position)
 	
-func _on_player_move(path: Array[Vector2i]) -> void:
+func _on_player_move(path: Array[Vector2i], last_tile_is_tree: bool) -> void:
 	# convert vectors to moves
+	if last_tile_is_tree:
+		print("moved")
+		path.pop_back()
 	var prevMove = null
 	for i: Vector2i in path:
 		if prevMove != null:
 			var dir = i - prevMove
 			prevMove = i
-			print(dir)
 			_move(dir)
 			await get_tree().create_timer(.2).timeout
 		else:
