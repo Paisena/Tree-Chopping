@@ -124,8 +124,6 @@ func create_tree(location: Vector2i, treeType: GDScript) -> TreeTile:
 	print("creating tree at", location)
 	add_child(newTree)
 	
-	print("Created node: ", newTree.name)
-	print("Parent: ", newTree.get_parent())
 
 	return newTree
 
