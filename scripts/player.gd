@@ -33,9 +33,10 @@ func _move(dir: Vector2):
 func _ready() -> void:
 	print(global_position)
 	
-func _on_player_move(path: Array[Vector2i], last_tile_is_tree: bool) -> void:
+func _on_player_move(path: Array[Vector2i], last_tile_is_tree: TreeTile) -> void:
 	# convert vectors to moves
 	if last_tile_is_tree:
+		print("target tree is ", last_tile_is_tree.location)
 		print("moved")
 		path.pop_back()
 	var prevMove = null

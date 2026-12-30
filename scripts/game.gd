@@ -7,7 +7,9 @@ var astar_grid: AStarGrid2D
 var start_cell: Vector2i
 var end_cell: Vector2i
 var tree_tile: bool = false
+var targeted_tree: TreeTile
 var player_moving = false
+var tree_dic: Dictionary[Vector2i, TreeTile]
 
 signal playerMove(path: Array[Vector2i])
 
@@ -38,7 +40,8 @@ func _update_grid_from_tilemap() -> void:
 			# then we're looking at an invalid location
 			if game_map.get_cell_source_id(id) >= 0:
 				var tile_type = game_map.get_cell_tile_data(id).get_custom_data('tile_type')
-				astar_grid.set_point_solid(Vector2i(i, j), tile_type == 'tree')
+				astar_grid.set_point_solid(id, tile_type == 'tree')
+				tree_dic[id] = create_tree(id)
 				
 			# If looking at a location outside of the game map,
 			# default to marking the cell solid so the player can't navigate
@@ -76,8 +79,9 @@ func get_aPath() -> Array[Vector2i]:
 	if last_cell_tile_type == "tree":
 		astar_grid.set_point_solid(end_cell, false)
 		tree_tile = true
+		targeted_tree = tree_dic[end_cell]
 		
-	#if start_cell == end_cell or !astar_grid.is_in_boundsv(start_cell) or !astar_grid.is_in_boundsv(end_cell):
+	# if start_cell == end_cell or !astar_grid.is_in_boundsv(start_cell) or !astar_grid.is_in_boundsv(end_cell):
 	#	print("issue", astar_grid.is_in_boundsv(start_cell), astar_grid.is_in_boundsv(end_cell))
 	#	print(game_map.local_to_map(get_local_mouse_position()))
 	
@@ -89,15 +93,25 @@ func get_last_tile() -> TileData:
 	return game_map.get_cell_tile_data(tile)
 	
 	
-	
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		find_path()
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		emit_signal("playerMove", get_aPath(), tree_tile)
+		emit_signal("playerMove", get_aPath(), targeted_tree)
 		player_moving = true
+					
 		
-
-
 func _on_player_move_done() -> void:
 	player_moving = false
+
+func create_tree(location: Vector2i) -> TreeTile:
+	var newTree := TreeTile.new(location)
+	return newTree
+	
+func tree_check() -> bool:
+	var target_tile = game_map.local_to_map(get_local_mouse_position())
+	for id in tree_dic:
+		if id == target_tile:
+			return true
+	return false
+			
