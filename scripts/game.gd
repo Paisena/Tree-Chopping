@@ -19,6 +19,7 @@ func _ready() -> void:
 	_init_grid()
 	_update_grid_from_tilemap()
 	find_path()
+	_init_tree()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -32,6 +33,16 @@ func _init_grid():
 	astar_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	astar_grid.update()
 	
+func _init_tree():
+	for i in range(astar_grid.size.x):
+		for j in range(astar_grid.size.y):
+			var id = Vector2i(i, j)
+			if game_map.get_cell_source_id(id) >= 0:
+				var tile_type = game_map.get_cell_tile_data(id).get_custom_data('tile_type')
+				if tile_type == 'tree':
+					tree_dic[id] = create_tree(id, tree1)
+	
+	
 func _update_grid_from_tilemap() -> void:
 	for i in range(astar_grid.size.x):
 		for j in range(astar_grid.size.y):
@@ -41,7 +52,7 @@ func _update_grid_from_tilemap() -> void:
 			if game_map.get_cell_source_id(id) >= 0:
 				var tile_type = game_map.get_cell_tile_data(id).get_custom_data('tile_type')
 				astar_grid.set_point_solid(id, tile_type == 'tree')
-				tree_dic[id] = create_tree(id)
+				
 				
 			# If looking at a location outside of the game map,
 			# default to marking the cell solid so the player can't navigate
@@ -80,6 +91,8 @@ func get_aPath() -> Array[Vector2i]:
 		astar_grid.set_point_solid(end_cell, false)
 		tree_tile = true
 		targeted_tree = tree_dic[end_cell]
+	else:
+		targeted_tree = null
 		
 	# if start_cell == end_cell or !astar_grid.is_in_boundsv(start_cell) or !astar_grid.is_in_boundsv(end_cell):
 	#	print("issue", astar_grid.is_in_boundsv(start_cell), astar_grid.is_in_boundsv(end_cell))
@@ -97,6 +110,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		find_path()
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		print(tree_tile)
 		emit_signal("playerMove", get_aPath(), targeted_tree)
 		player_moving = true
 					
@@ -104,9 +118,17 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_player_move_done() -> void:
 	player_moving = false
 
-func create_tree(location: Vector2i) -> TreeTile:
-	var newTree := TreeTile.new(location)
+
+func create_tree(location: Vector2i, treeType: GDScript) -> TreeTile:
+	var newTree : TreeTile = treeType.new(location)
+	print("creating tree at", location)
+	add_child(newTree)
+	
+	print("Created node: ", newTree.name)
+	print("Parent: ", newTree.get_parent())
+
 	return newTree
+
 	
 func tree_check() -> bool:
 	var target_tile = game_map.local_to_map(get_local_mouse_position())

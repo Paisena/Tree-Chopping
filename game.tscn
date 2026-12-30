@@ -170,7 +170,7 @@ tile_set = SubResource("TileSet_ryrav")
 [node name="highlight" type="TileMapLayer" parent="." unique_id=59351979]
 
 [node name="Player" parent="." unique_id=1519033766 instance=ExtResource("1_80nbo")]
-position = Vector2(88, 50)
+position = Vector2(120, 64)
 
 [connection signal="playerMove" from="." to="Player" method="_on_player_move"]
 [connection signal="player_move_done" from="Player" to="." method="_on_player_move_done"]
