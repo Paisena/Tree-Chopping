@@ -122,6 +122,7 @@ func _on_player_move_done() -> void:
 func create_tree(location: Vector2i, treeType: GDScript) -> TreeTile:
 	var newTree : TreeTile = treeType.new(location)
 	print("creating tree at", location)
+	newTree.setup(game_map, start)
 	add_child(newTree)
 	
 

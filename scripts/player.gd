@@ -6,6 +6,7 @@ var sprite_node_pos_tween: Tween
 
 signal moved
 signal player_move_done
+signal tree_clicked(location: Vector2i)
 
 func _physics_process(delta: float) -> void:
 	if !sprite_node_pos_tween or !sprite_node_pos_tween.is_running():
@@ -34,11 +35,12 @@ func _ready() -> void:
 	print(global_position)
 	
 func _on_player_move(path: Array[Vector2i], last_tile_is_tree: TreeTile) -> void:
+	var tree_location : Vector2i
 	# convert vectors to moves
 	if last_tile_is_tree:
 		print("target tree is ", last_tile_is_tree.location)
 		print("moved")
-		path.pop_back()
+		tree_location = path.pop_back()
 	var prevMove = null
 	for i: Vector2i in path:
 		if prevMove != null:
@@ -49,3 +51,6 @@ func _on_player_move(path: Array[Vector2i], last_tile_is_tree: TreeTile) -> void
 		else:
 			prevMove = i
 	emit_signal("player_move_done")
+	if last_tile_is_tree:
+		emit_signal("tree_clicked", tree_location)
+		
