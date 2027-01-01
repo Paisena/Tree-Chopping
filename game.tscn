@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://c6o7yut6jkafg" path="res://scripts/game.gd" id="1_fc0e3"]
 [ext_resource type="Texture2D" uid="uid://gg53taxehvsl" path="res://assets/brackeys_platformer_assets/sprites/path.png" id="3_7jktm"]
 [ext_resource type="Texture2D" uid="uid://bji34rbn2k230" path="res://assets/brackeys_platformer_assets/sprites/Highlight.png" id="3_ryrav"]
+[ext_resource type="PackedScene" uid="uid://butxrb7d3b6wm" path="res://scenes/progess_bar.tscn" id="6_ryrav"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mdl7e"]
 texture = ExtResource("1_e2o6t")
@@ -172,6 +173,9 @@ tile_set = SubResource("TileSet_ryrav")
 
 [node name="Player" parent="." unique_id=1519033766 instance=ExtResource("1_80nbo")]
 position = Vector2(120, 64)
+
+[node name="ProgessBar" parent="." unique_id=1041731494 instance=ExtResource("6_ryrav")]
+position = Vector2(47, -16)
 
 [connection signal="playerMove" from="." to="Player" method="_on_player_move"]
 [connection signal="player_move_done" from="Player" to="." method="_on_player_move_done"]

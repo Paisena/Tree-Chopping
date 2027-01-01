@@ -1,6 +1,8 @@
 class_name tree1
 extends TreeTile
 
+var game_tiles: TileMapLayer
+
 func _init(loc: Vector2i) -> void:
 	location = loc
 	print("node created")
@@ -8,8 +10,9 @@ func _init(loc: Vector2i) -> void:
 	
 func setup(game_map: TileMapLayer, player: CharacterBody2D):
 	var sprite = Sprite2D.new()
-	sprite.texture = load(sprite_path)
+	#sprite.texture = load(sprite_path)
 	print("thing",game_map)
+	game_tiles = game_map
 	
 	sprite.position = game_map.map_to_local(location)
 	sprite.scale = Vector2(0.5, 0.5)
@@ -18,5 +21,13 @@ func setup(game_map: TileMapLayer, player: CharacterBody2D):
 	player.tree_clicked.connect(on_tree_clicked)
 	
 func on_tree_clicked(tree_location: Vector2i):
+	if location != tree_location:
+		return
 	print("tree at", tree_location, self.name)
+	delete()
+	
+func delete():
+	await get_tree().create_timer(1).timeout
+	game_tiles.set_cell(location, 0, Vector2i(0, 1))
+	queue_free()
 	

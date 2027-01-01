@@ -13,4 +13,6 @@ func _init(loc: Vector2i) -> void:
 func setup_sprite(gamemap):
 	pass
 	
+func delete():
+	pass
 	

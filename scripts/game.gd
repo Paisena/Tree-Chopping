@@ -10,6 +10,7 @@ var tree_tile: bool = false
 var targeted_tree: TreeTile
 var player_moving = false
 var tree_dic: Dictionary[Vector2i, TreeTile]
+var floor_grid: Vector2i = Vector2i(0, 1)
 
 signal playerMove(path: Array[Vector2i])
 
@@ -85,7 +86,9 @@ func get_aPath() -> Array[Vector2i]:
 	start_cell = game_map.local_to_map(start.position)
 	end_cell = game_map.local_to_map(get_local_mouse_position())
 	
-	var last_cell_tile_type = get_last_tile().get_custom_data('tile_type')
+	var last_cell_tile_type
+	if get_last_tile().has_custom_data('tile_type'):
+		last_cell_tile_type = get_last_tile().get_custom_data('tile_type')
 	
 	if last_cell_tile_type == "tree":
 		astar_grid.set_point_solid(end_cell, false)
