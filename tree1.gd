@@ -24,10 +24,20 @@ func on_tree_clicked(tree_location: Vector2i):
 	if location != tree_location:
 		return
 	print("tree at", tree_location, self.name)
-	delete()
+	var newProgressBar = create_progress_bar()
+	newProgressBar.bar_over.connect(on_bar_over)
 	
+func on_bar_over():
+	print("done chopping")
+	delete()
+
+func create_progress_bar() -> Node:
+	var newProgressBar = progress_bar.instantiate()
+	self.add_child(newProgressBar)
+	return newProgressBar
+
 func delete():
-	await get_tree().create_timer(1).timeout
+	#await get_tree().create_timer(1).timeout
 	game_tiles.set_cell(location, 0, Vector2i(0, 1))
 	queue_free()
 	
