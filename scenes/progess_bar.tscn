@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://butxrb7d3b6wm"]
+
+[ext_resource type="Script" uid="uid://kixhh5uwshwo" path="res://scenes/progess_bar.gd" id="1_0htn2"]
+
+[node name="ProgessBar" type="Node2D" unique_id=1041731494]
+script = ExtResource("1_0htn2")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=478453017]
+offset_right = 126.0
+offset_bottom = 27.0
+value = 100.0
